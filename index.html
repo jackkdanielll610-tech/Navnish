@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Navnish 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffd6e8, #fff);
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .page {
+        display: none;
+        height: 100vh;
+        padding: 20px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .active {
+        display: flex;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        color: #ff4d88;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 1.2rem;
+        color: #444;
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 12px 25px;
+        margin: 10px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        background: #ff4d88;
+        color: white;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    .no-btn {
+        position: absolute;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 0.6; }
+        100% { transform: translateY(-100vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>Heyy Handsome 😌</h1>
+    <button onclick="nextPage(2)">Hey Wifey 💍</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>I’ve a good offer for you 👀</h1>
+    <p>You in?</p>
+    <button onclick="nextPage(3)">Yes</button>
+    <button class="no-btn" id="no1">No</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h1>Obviously… you’re mine 💖</h1>
+    <p>Be my Valentine?</p>
+    <button onclick="nextPage(4)">Yes 💘</button>
+    <button onclick="nextPage(4)">Absolutely Yes 💕</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+    <h1>Congratulations Navnish 🎉</h1>
+    <p>
+        You’ve unlocked your pass for<br>
+        <strong>Unlimited Love & Kisses 💋</strong><br><br>
+        — Yours forever, Riddhi 💖
+    </p>
+</div>
+
+<script>
+    function nextPage(num) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page' + num).classList.add('active');
+    }
+
+    // No button moving away
+    const noBtn = document.getElementById("no1");
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    // Floating hearts
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }, 400);
+</script>
+
+</body>
+</html>
